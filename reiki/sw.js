@@ -1,8 +1,8 @@
-const CACHE='meadow-sanctuary-v9-'+self.registration.scope;
+const CACHE='meadow-sanctuary-v10-'+self.registration.scope;
 const ASSETS=['./','./index.html','./musings.html','./musings-content.js','./sound-library.js','./mug-and-meadow-logo.png','./manifest.webmanifest','./icon-192.png','./icon-512.png','./sanctuary.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(a=>new Request(new URL(a,self.registration.scope),{cache:"reload"}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('meadow-sanctuary-')&&k.endsWith('-'+self.registration.scope)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||!ASSETS.some(a=>new URL(a,self.registration.scope).href===u.href))return;e.respondWith((async()=>{const c=await caches.open(CACHE);const saved=await c.match(e.request);if(saved)return saved;try{return await fetch(e.request)}catch{return Response.error()}})())});
 
-const RELEASE_NOTE='A refreshed Sanctuary is ready, with improvements to the way new features arrive.';
+const RELEASE_NOTE='A little more room for stillness: installation, updates and private backup now sit in a compact menu.';
 self.addEventListener('message',e=>{const port=e.ports[0];if(e.data?.type==='MEADOW_RELEASE'){port?.postMessage({note:RELEASE_NOTE});return}if(e.data?.type==='MEADOW_ACTIVATE')e.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});const others=windows.filter(c=>c.id!==e.source?.id&&c.url.startsWith(self.registration.scope));if(others.length){port?.postMessage({type:'MEADOW_BUSY'});return}await self.skipWaiting()})())});
