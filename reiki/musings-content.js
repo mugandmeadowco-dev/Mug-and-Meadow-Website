@@ -1,5 +1,18 @@
 window.MEADOW_MUSINGS = [
   {
+    "id": "the-quiet-magic-of-new-beginnings",
+    "title": "The Quiet Magic of New Beginnings",
+    "year": 2027,
+    "date": "January 1, 2027",
+    "paragraphs": [
+      "There is something rather beautiful about the turning of a year. For a brief moment, somewhere between the familiar and the unknown, we find ourselves standing at the threshold of possibility.",
+      "What if a new beginning doesn't require us to reinvent who we are? What if it simply invites us to become a little more present in the life we already have?",
+      "It was this idea that inspired A Year of Quiet Magic, our forthcoming illustrated daily planner, with 365 illustrations and thoughtful musings.",
+      "With warmth,\nAli · Mug & Meadow"
+    ],
+    "prompt": "What if a new beginning simply invites us to become a little more present in the life we already have?"
+  },
+  {
     "id": "the-art-of-becoming",
     "title": "The Art of Becoming",
     "year": 2026,
