@@ -1,8 +1,8 @@
-const CACHE='meadow-sanctuary-v12-'+self.registration.scope;
+const CACHE='meadow-sanctuary-v13-'+self.registration.scope;
 const ASSETS=['./','./index.html','./musings.html','./grounding.html','./tea-grounding-ritual.webp','./tea-grounding-ritual.pdf','./musings-content.js','./sound-library.js','./mug-and-meadow-logo.png','./manifest.webmanifest','./icon-192.png','./icon-512.png','./sanctuary.js','./quiet-reiki.js','./quiet-reiki-worker.js','./lame.min.js','./quiet-reiki-00.b64','./quiet-reiki-01.b64','./quiet-reiki-02.b64','./quiet-reiki-03.b64','./quiet-reiki-04.b64','./quiet-reiki-05.b64','./quiet-reiki-06.b64','./quiet-reiki-07.b64'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(a=>new Request(new URL(a,self.registration.scope),{cache:"reload"}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('meadow-sanctuary-')&&k.endsWith('-'+self.registration.scope)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||!ASSETS.some(a=>new URL(a,self.registration.scope).href===u.href))return;e.respondWith((async()=>{const c=await caches.open(CACHE);const saved=await c.match(e.request);if(saved)return saved;try{return await fetch(e.request)}catch{return Response.error()}})())});
 
-const RELEASE_NOTE='Little Moments of Grounding is here, with a complimentary printable tea ritual. Your private Reiki journey and reflections are unchanged.';
+const RELEASE_NOTE='The Meadow has a new layout and a new musing. Your private Reiki journey and reflections are unchanged.';
 self.addEventListener('message',e=>{const port=e.ports[0];if(e.data?.type==='MEADOW_RELEASE'){port?.postMessage({note:RELEASE_NOTE});return}if(e.data?.type==='MEADOW_ACTIVATE')e.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});const others=windows.filter(c=>c.id!==e.source?.id&&c.url.startsWith(self.registration.scope));if(others.length){port?.postMessage({type:'MEADOW_BUSY'});return}await self.skipWaiting()})())});
